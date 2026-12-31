@@ -23,5 +23,10 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 git push origin HEAD && git push gitlab HEAD
 ```
 
-Fleet / SSH / Mesh / Runner 规则见 **Uniseem/machine-management**（`anylocate/machine-management`）。CI：仅有 GitHub Actions、无现成可跑 `.gitlab-ci.yml` 时 GitLab 侧为代码镜像 only，勿发明会失败的流水线。清单：machine-management `GitLab/镜像清单.md`。
+Fleet / SSH / Mesh / Runner 规则见 **Uniseem/machine-management**（`anylocate/machine-management`）。仓库清单见 machine-management 的 `服务/gitlab/镜像清单.md`。
 
+## Uniseem 发版约定
+
+- **macOS** 在维护者自己的 Mac 上本地构建、打包，按需在本机签名和公证。macOS 发版全程不走 CI/CD。
+- **其他平台** 由[自建 GitLab 项目](https://gitlab.anylocate.cc/anylocate/ow-activity-site) 的 GitLab CI/CD 构建并打包。发版前核对流水线和标签触发条件，避免旧工作流重复构建。
+- **GitHub Releases** 只分发成品。从 GitLab 下载对应版本的发布产物，连同本地生成的 macOS 包，核对提交、版本和架构后原样上传。不要在 GitHub Actions 上重新构建或重新打包。
