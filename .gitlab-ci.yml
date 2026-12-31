@@ -103,7 +103,7 @@ image-migrate:
     else
       set -- --output "type=oci,dest=images/migrate.oci.tar"
     fi
-
+    RELEASE_TAG="$RELEASE_TAG-migrate"
     docker buildx build --platform linux/amd64 --label "org.opencontainers.image.revision=$CI_COMMIT_SHA" -f Dockerfile  --target migrate -t "$image:$RELEASE_TAG" -t "$image:main-migrate" -t "$image:$CI_COMMIT_SHA-migrate" "$@" .
     printf "%s\n" "$image:$RELEASE_TAG" > images/migrate.ref
   - sh .gitlab/release/delivery.sh send images
