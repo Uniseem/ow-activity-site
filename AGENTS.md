@@ -17,16 +17,16 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 | Remote | URL |
 |---|---|
 | `origin` (GitHub) | `https://github.com/Uniseem/ow-activity-site.git` |
-| `gitea` | `https://gitea.anylocate.cc/anylocate/ow-activity-site.git` |
+| `gitea` | `https://gitea.anylocate.cc/Uniseem/ow-activity-site.git` |
 
 ```bash
 git push origin HEAD && git push gitea HEAD
 ```
 
-Fleet / SSH / Mesh / Runner 规则见 **Uniseem/machine-management**（`anylocate/machine-management`）。仓库清单见 machine-management 的 `服务/gitea/镜像清单.md`。
+Fleet / SSH / Mesh / Runner 规则见 **Uniseem/machine-management**（`Uniseem/machine-management`）。仓库清单见 machine-management 的 `服务/gitea/镜像清单.md`。
 
 ## Uniseem 发版约定
 
 - **macOS** 在维护者自己的 Mac 上本地构建、打包，按需在本机签名和公证。macOS 发版全程不走 CI/CD。
-- **其他平台** 由[自建 Gitea 项目](https://gitea.anylocate.cc/anylocate/ow-activity-site) 的 Gitea Actions 构建并打包。发版前核对流水线和标签触发条件，避免旧工作流重复构建。
+- **其他平台** 由[自建 Gitea 项目](https://gitea.anylocate.cc/Uniseem/ow-activity-site) 的 Gitea Actions 构建并打包。发版前核对流水线和标签触发条件，避免旧工作流重复构建。
 - **GitHub Releases** 只分发成品。从 Gitea 下载对应版本的发布产物，连同本地生成的 macOS 包，核对提交、版本和架构后原样上传。不要在 GitHub Actions 上重新构建或重新打包。
